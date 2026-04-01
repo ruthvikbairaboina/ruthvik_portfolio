@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-green: #006633;
+}
+
+@layer base {
+  body {
+    @apply relative min-h-screen m-0 bg-[#fafafa];
+  }
+
+  /* UNT Logo Background Layer */
+  body::before {
+    content: "";
+    @apply fixed inset-0 z-[-2] pointer-events-none;
+    background-image: url('https://logos-world.net/wp-content/uploads/2025/01/UNT-Logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+    opacity: 0.2;
+  }
+
+  /* Green Tint Overlay Layer */
+  body::after {
+    content: "";
+    @apply fixed inset-0 z-[-1] pointer-events-none;
+    background-color: rgba(0, 102, 51, 0.2);
+  }
+}
